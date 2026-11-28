@@ -230,6 +230,7 @@ if (PacketHeader.TryFrom(data, out var parsed))
 
 ## Register-backed raw conversions
 For `StorageMode.Register`, Katera generates extra helpers on the owned type. These include `SetRaw(<backing-type>)`, an implicit conversion from the bitfield type to the backing primitive, and an explicit conversion from the backing primitive back to the bitfield type.
+If you'd prefer not to use the operators, you can also use the static `FromRaw` and `ToRaw` methods instead.
 
 ```csharp
 [BitLayout(Mode = StorageMode.Register, Size = 8)]

@@ -269,7 +269,9 @@ internal static class OwnedRegisterEmitter
         sb.Line($"{accessibility} void SetRaw({backingType} value) => _value = value;");
         sb.Line();
         sb.Line($"public static implicit operator {backingType}({symbolName} value) => value._value;");
-        sb.Line();
         sb.Line($"public static explicit operator {symbolName}({backingType} value) => new {symbolName} {{ _value = value }};");
+        sb.Line();
+        sb.Line($"public static {symbolName} FromRaw({backingType} value) => new {symbolName} {{ _value = value }};");
+        sb.Line($"public static {backingType} ToRaw({symbolName} value)   => value._value;");
     }
 }
