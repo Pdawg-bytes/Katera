@@ -93,14 +93,14 @@ public sealed class KateraGenerator : IIncrementalGenerator
             if (!string.IsNullOrEmpty(ns))
                 sb.CloseBlock();
 
-            spc.AddSource($"{layout.TypeName}.g.cs", sb.ToString());
+            spc.AddSource(GetHintName(layout.Namespace, layout.TypeName, invalid: false), sb.ToString());
         });
 
         ctx.RegisterSourceOutput(invalidLayouts, (spc, model) =>
         {
             SourceBuilder sb = new();
             InvalidLayoutEmitter.EmitInvalidLayoutBody(model, sb);
-            spc.AddSource($"{model.TypeName}.invalid.g.cs", sb.ToString());
+            spc.AddSource(GetHintName(model.Namespace, model.TypeName, invalid: true), sb.ToString());
         });
     }
 

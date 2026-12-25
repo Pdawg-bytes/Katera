@@ -264,7 +264,8 @@ When overlaps occur without `AllowOverlap = true`, `KATERA005` is currently repo
 
 ## Notes
 - `BitLayoutAttribute` must be applied to a `partial struct` or `partial record struct`.
+- Layout types can share a name when they are declared in different namespaces.
 - Bit field properties must be instance properties and must be `partial`.
 - `PadAttribute` layout padding is defined by member-level usage.
 - Explicit offsets and `Pad` may be used together to control layout precisely.
-- `Size` is in bits; if omitted, Katera computes the smallest byte size necessary for the declared fields.
+- `Size` is in bits. If omitted, Katera computes the smallest byte size necessary for the declared fields.

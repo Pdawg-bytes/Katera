@@ -109,7 +109,7 @@ internal static class AttributeParser
         BitLayoutModel model = new
         (
             TypeName:          symbol.Name,
-            Namespace:         symbol.ContainingNamespace.ToDisplayString(),
+            Namespace:         symbol.ContainingNamespace.IsGlobalNamespace ? string.Empty : symbol.ContainingNamespace.ToDisplayString(),
             TypeAccessibility: symbol.DeclaredAccessibility,
             IsRecordStruct:    symbol.IsRecord,
             SizeBytes:         sizeBytes,

@@ -1,13 +1,31 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using System.Text;
+using Microsoft.CodeAnalysis;
 using Katera.Generator.Parsing;
 using Katera.Generator.Lowering;
 using Katera.Generator.Utilities;
-using System.Text;
 
 namespace Katera.Generator.Emission;
 
 internal static class Common
 {
+    internal static string GetHintName(string ns, string typeName, bool invalid) =>
+        $"{EncodeHintPart(ns)}.{EncodeHintPart(typeName)}.{(invalid ? "invalid" : "layout")}.g.cs";
+
+    private static string EncodeHintPart(string value)
+    {
+        StringBUilder result = new();
+
+        foreach (char c in value)
+        {
+            if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
+                result.Append(c);
+            else
+                result.Append('_').Append(((int)c).ToString("X4"));
+        }
+
+        return result.ToString();
+    }
+
     internal static void EmitOwnedHeader(LoweredLayout layout, SourceBuilder sb) =>
         sb.OpenBlock($"{GetAccessibility(layout.Accessibility)} partial {GetOwnedTypeKeyword(layout)} {layout.TypeName}");
 
