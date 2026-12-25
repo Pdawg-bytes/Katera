@@ -13,7 +13,7 @@ internal static class Common
 
     private static string EncodeHintPart(string value)
     {
-        StringBUilder result = new();
+        StringBuilder result = new();
 
         foreach (char c in value)
         {
